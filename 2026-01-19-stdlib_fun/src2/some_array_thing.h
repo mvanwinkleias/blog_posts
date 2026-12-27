@@ -37,7 +37,7 @@ int stdlib_dynamic_type_add_entry(
 	void* entry
 )
 {
-	if (dyn->storage.capacity = dyn->storage.nmemb)
+	if (dyn->storage.capacity == dyn->storage.nmemb)
 	{
 		dyn->storage.capacity *= 2;
 		void* ptr = realloc(
