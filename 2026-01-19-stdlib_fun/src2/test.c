@@ -24,7 +24,8 @@ int main (int argc, char ** argv)
 
 	stdlib_dynamic_type dynamic_int = {
 		.sizeof_data = sizeof(int),
-		.func_cmp = cmp_int
+		.func_cmp = cmp_int,
+		.func_search = cmp_int
 	};
 
 	stdlib_dynamic_instance some_int_storage = {
