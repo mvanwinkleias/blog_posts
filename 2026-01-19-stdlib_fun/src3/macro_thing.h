@@ -30,3 +30,4 @@ stdlib_dynamic_type stdlib_dynamic_type__##DYNAMIC_TYPE = { \
 .func_cmp = stdlib_dynamic_type_cmp__##DYNAMIC_TYPE,\
 .func_search = stdlib_dynamic_type_cmp__##DYNAMIC_TYPE \
 };
+
