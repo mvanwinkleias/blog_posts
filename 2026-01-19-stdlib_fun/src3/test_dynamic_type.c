@@ -9,10 +9,11 @@ int main(int argc, char * argv[])
 {
 	printf("Hello, world.\n");
 
-	stdlib_dynamic_instance some_int_storage = {
-		.instance_type = stdlib_dynamic_type__int
-	};
+	// stdlib_dynamic_instance some_int_storage = {
+	//	.instance_type = stdlib_dynamic_type__int
+	// };
 
+	stdlib_dynamic_instance some_int_storage = stdlib_dynamic_instance_get(int);
 	int result = stdlib_dynamic_type_init(&some_int_storage);
 
 	int * i1 = (int *)malloc(sizeof(int));
