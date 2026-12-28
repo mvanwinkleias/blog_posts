@@ -48,16 +48,25 @@ int main(int argc, char * argv[])
 	{
 		printf("Counter: %d\tValue: %d\n",
 			counter,
-			* (int *)(
-				some_int_storage.storage.data
-				+ counter * some_int_storage.instance_type.sizeof_data
-			)
+			stdlib_dynamic_instance_dereference(int)
+			stdlib_dynamic_instance_get_index(some_int_storage, counter)
+//			* ( int * )
+//( some_int_storage.storage.data + counter * some_int_storage.instance_type.sizeof_data )
+//			* (int *)(
+//				some_int_storage.storage.data
+//				+ counter * some_int_storage.instance_type.sizeof_data
+//			)
 		);
 	}
 
 	printf("\nOur original values:\n");
 	printf("i1: %d\n", *i1);
 	printf("i2: %d\n", *i2);
-	printf("i3: %d\n", *i3);	
+	printf("i3: %d\n", *i3);
+	
+	stdlib_dynamic_type_free(&some_int_storage);
+	free(i1);
+	free(i2);
+	free(i3);	
 	return 0;
 }

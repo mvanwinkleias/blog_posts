@@ -32,6 +32,13 @@ int stdlib_dynamic_type_init(
 	);
 }
 
+void stdlib_dynamic_type_free(
+	struct stdlib_dynamic_instance *dyn
+)
+{
+	free(dyn->storage.data);
+}
+
 int stdlib_dynamic_type_add_entry(
 	struct stdlib_dynamic_instance *dyn,
 	void* entry

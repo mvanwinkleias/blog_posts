@@ -35,3 +35,12 @@ stdlib_dynamic_type stdlib_dynamic_type__##DYNAMIC_TYPE = { \
 { \
 	.instance_type = stdlib_dynamic_type__##DYNAMIC_TYPE \
 };
+
+#define stdlib_dynamic_instance_get_index(NAME, INDEX) \
+( \
+	NAME.storage.data \
+	+ INDEX * NAME.instance_type.sizeof_data \
+)
+
+#define stdlib_dynamic_instance_dereference(DYNAMIC_TYPE) \
+* ( DYNAMIC_TYPE * ) 
