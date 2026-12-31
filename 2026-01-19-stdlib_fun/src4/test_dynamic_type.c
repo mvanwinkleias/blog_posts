@@ -1,6 +1,6 @@
 #include <stdio.h>
-#include "some_array_thing.h"
-#include "macro_thing.h"
+#include "stdlib_dynamic_type.h"
+#include "stdlib_dynamic_type_base_macros.h"
 
 // stdlib_dynamic_cmp_type(int)
 stdlib_dynamic_type_defs(int)
