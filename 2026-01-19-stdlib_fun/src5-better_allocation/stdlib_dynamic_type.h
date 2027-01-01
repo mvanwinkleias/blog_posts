@@ -5,6 +5,9 @@
 #define STDLIB_DYNAMIC_TYPE_INITIAL_CAPACITY_INCREMENT_FACTOR 2
 #define STDLIB_DYNAMIC_TYPE_INITIAL_MAX_CAPACITY_INCREMENT 1024
 
+#define STDLIB_DYNAMIC_TYPE_OK 0
+#define STDLIB_DYNAMIC_TYPE_ERROR_ALLOC_FAIL 1
+
 typedef struct stdlib_dynamic_type_base
 {
 	size_t sizeof_data;
@@ -42,6 +45,13 @@ int stdlib_dynamic_type_init(
 		dyn->storage.capacity
 		* dyn->instance_type.sizeof_data
 	);
+
+	if (dyn->storage.data == NULL)
+	{
+		return STDLIB_DYNAMIC_TYPE_ERROR_ALLOC_FAIL;
+	}
+
+	return STDLIB_DYNAMIC_TYPE_OK;
 }
 
 void stdlib_dynamic_type_free(
@@ -85,7 +95,7 @@ int stdlib_dynamic_type_add_entry(
 
 		if (ptr == NULL )
 		{
-			return 1;
+			return STDLIB_DYNAMIC_TYPE_ERROR_ALLOC_FAIL;
 		}
 		
 		dyn->storage.data = ptr;
@@ -95,7 +105,7 @@ int stdlib_dynamic_type_add_entry(
 		dyn->storage.nmemb++ * dyn->instance_type.sizeof_data
 	) ) = * (char *)entry ;
 	
-	return 0;
+	return STDLIB_DYNAMIC_TYPE_OK;
 }
 
 void stdlib_dynamic_type_instance_qsort(
